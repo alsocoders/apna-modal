@@ -1,0 +1,366 @@
+:root {
+  --apna-modal-z-index: 500;
+  --apna-modal-overlay-bg: rgba(0, 0, 0, 0.5);
+  --apna-modal-content-bg: var(--popover, #ffffff);
+  --apna-modal-content-text: var(--popover-foreground, #252525);
+  --apna-modal-border: var(--border, #ebebeb);
+  --apna-modal-muted: var(--muted-foreground, #737373);
+  --apna-modal-primary: var(--primary, #252525);
+  --apna-modal-primary-fg: var(--primary-foreground, #fafafa);
+  --apna-modal-destructive: var(--destructive, #dc2626);
+  --apna-modal-destructive-fg: var(--destructive-foreground, #ffffff);
+  --apna-modal-radius: 0.75rem;
+  --apna-modal-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  --apna-modal-handle-bg: var(--muted-foreground, #737373);
+  --apna-modal-font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --apna-modal-font-size: 0.875rem;
+}
+
+/* Overlay */
+.apna-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--apna-modal-z-index);
+  background: var(--apna-modal-overlay-bg);
+  animation: apna-modal-overlay-in 0.2s ease-out;
+}
+
+.apna-modal-overlay[data-state="closed"] {
+  animation: apna-modal-overlay-out 0.15s ease-in forwards;
+}
+
+@keyframes apna-modal-overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes apna-modal-overlay-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* Content base */
+.apna-modal-content {
+  position: fixed;
+  z-index: var(--apna-modal-z-index);
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 2rem);
+  border: 1px solid var(--apna-modal-border);
+  border-radius: var(--apna-modal-radius);
+  background: var(--apna-modal-content-bg);
+  color: var(--apna-modal-content-text);
+  box-shadow: var(--apna-modal-shadow);
+  font-family: var(--apna-modal-font-family);
+  font-size: var(--apna-modal-font-size);
+  overflow: hidden;
+  outline: none;
+  animation: apna-modal-content-in 0.2s ease-out;
+}
+
+.apna-modal-content[data-state="closed"] {
+  animation: apna-modal-content-out 0.15s ease-in forwards;
+}
+
+/* Vaul handles drawer motion — disable our keyframe animations */
+.apna-modal-content--vaul,
+.apna-modal-content--vaul[data-state="closed"] {
+  animation: none;
+}
+
+@keyframes apna-modal-content-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -48%) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes apna-modal-content-out {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -48%) scale(0.96);
+  }
+}
+
+/* Centered modal */
+.apna-modal-content:not(.apna-modal-content--drawer-top):not(
+    .apna-modal-content--drawer-bottom
+  ):not(.apna-modal-content--drawer-left):not(
+    .apna-modal-content--drawer-right
+  ) {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: calc(100% - 2rem);
+}
+
+.apna-modal-content--size-sm {
+  max-width: 24rem;
+}
+
+.apna-modal-content--size-md {
+  max-width: 32rem;
+}
+
+.apna-modal-content--size-lg {
+  max-width: 48rem;
+}
+
+.apna-modal-content--size-full {
+  max-width: calc(100vw - 2rem);
+  width: calc(100vw - 2rem);
+  max-height: calc(100vh - 2rem);
+}
+
+/* Drawer variants */
+.apna-modal-content--drawer-bottom {
+  top: auto;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  max-width: 100%;
+  max-height: 85vh;
+  border-radius: var(--apna-modal-radius) var(--apna-modal-radius) 0 0;
+  transform: none;
+}
+
+.apna-modal-content--drawer-top {
+  top: 0;
+  bottom: auto;
+  left: 0;
+  right: 0;
+  width: 100%;
+  max-width: 100%;
+  max-height: 85vh;
+  border-radius: 0 0 var(--apna-modal-radius) var(--apna-modal-radius);
+  transform: none;
+}
+
+.apna-modal-content--drawer-left {
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: auto;
+  width: min(24rem, 85vw);
+  max-width: min(24rem, 85vw);
+  max-height: 100vh;
+  height: 100%;
+  border-radius: 0 var(--apna-modal-radius) var(--apna-modal-radius) 0;
+  transform: none;
+}
+
+.apna-modal-content--drawer-right {
+  top: 0;
+  bottom: 0;
+  left: auto;
+  right: 0;
+  width: min(24rem, 85vw);
+  max-width: min(24rem, 85vw);
+  max-height: 100vh;
+  height: 100%;
+  border-radius: var(--apna-modal-radius) 0 0 var(--apna-modal-radius);
+  transform: none;
+}
+
+/* Header */
+.apna-modal-header {
+  position: relative;
+  flex-shrink: 0;
+  padding: 1rem 2.75rem 0.75rem 1rem;
+  border-bottom: 1px solid
+    color-mix(in srgb, var(--apna-modal-border) 60%, transparent);
+}
+
+.apna-modal-header-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.apna-modal-header-description {
+  margin: 0.25rem 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--apna-modal-muted);
+}
+
+.apna-modal-header-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: inline-flex;
+  width: 1.75rem;
+  height: 1.75rem;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 0.375rem;
+  background: transparent;
+  color: var(--apna-modal-muted);
+  cursor: pointer;
+}
+
+.apna-modal-header-close:hover {
+  background: color-mix(in srgb, var(--apna-modal-muted) 12%, transparent);
+  color: var(--apna-modal-content-text);
+}
+
+/* Body */
+.apna-modal-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0.75rem 1rem;
+}
+
+/* Footer */
+.apna-modal-footer {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem 1rem;
+  border-top: 1px solid
+    color-mix(in srgb, var(--apna-modal-border) 60%, transparent);
+}
+
+/* Drag handle — vaul native [data-vaul-handle], single pill (no duplicate bar) */
+.apna-modal-drag-handle,
+.apna-modal-content [data-vaul-handle].apna-modal-drag-handle {
+  position: absolute;
+  z-index: 1;
+  display: block;
+  margin: 0;
+  padding: 0;
+  opacity: 1;
+  touch-action: none;
+  cursor: grab;
+  background: color-mix(in srgb, var(--apna-modal-handle-bg) 45%, transparent);
+  border-radius: 9999px;
+  border: 0;
+}
+
+.apna-modal-drag-handle:active,
+.apna-modal-content [data-vaul-handle].apna-modal-drag-handle:active {
+  cursor: grabbing;
+}
+
+.apna-modal-drag-handle--horizontal,
+.apna-modal-content [data-vaul-handle].apna-modal-drag-handle--horizontal {
+  width: 2.5rem;
+  height: 0.25rem;
+}
+
+/* Bottom drawer: pill at top center, overlays header */
+.apna-modal-content--drawer-bottom .apna-modal-drag-handle--edge-bottom,
+.apna-modal-content--drawer-bottom [data-vaul-handle].apna-modal-drag-handle--edge-bottom {
+  top: 0.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.apna-modal-content--drawer-bottom .apna-modal-header {
+  padding-top: 1.25rem;
+}
+
+/* Top drawer: pill at bottom center of panel */
+.apna-modal-content--drawer-top .apna-modal-drag-handle--edge-top,
+.apna-modal-content--drawer-top [data-vaul-handle].apna-modal-drag-handle--edge-top {
+  bottom: 0.625rem;
+  left: 50%;
+  top: auto;
+  transform: translateX(-50%);
+}
+
+.apna-modal-content--drawer-top {
+  padding-bottom: 1.25rem;
+}
+
+/* Confirm */
+.apna-modal-confirm {
+  max-width: 24rem;
+}
+
+.apna-modal-confirm-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.apna-modal-confirm-description {
+  margin: 0.375rem 0 0;
+  font-size: 0.8125rem;
+  color: var(--apna-modal-muted);
+}
+
+.apna-modal-confirm-actions {
+  justify-content: stretch;
+  gap: 0.5rem;
+}
+
+.apna-modal-confirm-cancel,
+.apna-modal-confirm-button {
+  flex: 1;
+  height: 2.25rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--apna-modal-border);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.apna-modal-confirm-cancel {
+  background: transparent;
+  color: var(--apna-modal-content-text);
+}
+
+.apna-modal-confirm-cancel:hover {
+  background: color-mix(in srgb, var(--apna-modal-muted) 8%, transparent);
+}
+
+.apna-modal-confirm-button {
+  border-color: var(--apna-modal-primary);
+  background: var(--apna-modal-primary);
+  color: var(--apna-modal-primary-fg);
+}
+
+.apna-modal-confirm-button:hover {
+  filter: brightness(1.05);
+}
+
+.apna-modal-confirm-button--destructive {
+  border-color: var(--apna-modal-destructive);
+  background: var(--apna-modal-destructive);
+  color: var(--apna-modal-destructive-fg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apna-modal-overlay,
+  .apna-modal-content,
+  .apna-modal-content--drawer-bottom,
+  .apna-modal-content--drawer-top,
+  .apna-modal-content--drawer-left,
+  .apna-modal-content--drawer-right {
+    animation: none;
+  }
+}

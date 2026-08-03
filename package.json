@@ -1,0 +1,85 @@
+{
+  "name": "@alsocoder/apna-modal",
+  "version": "0.1.1",
+  "description": "A flexible React modal and drawer component with stacked z-index, confirmation presets, and drag-to-dismiss drawers.",
+  "license": "MIT",
+  "author": "Also Coder (https://alsocoder.com)",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "react",
+    "react-component",
+    "modal",
+    "dialog",
+    "drawer",
+    "sheet",
+    "confirmation",
+    "overlay",
+    "z-index",
+    "stacked-modal",
+    "ui-component",
+    "css-variables",
+    "radix-ui",
+    "accessible",
+    "a11y",
+    "typescript",
+    "apna-modal",
+    "alsocoder"
+  ],
+  "browserslist": [
+    "Chrome >= 90",
+    "Firefox >= 90",
+    "Safari >= 14",
+    "Edge >= 90",
+    "iOS >= 14",
+    "Samsung >= 15",
+    "not dead"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alsocoders/apna-modal.git"
+  },
+  "bugs": {
+    "url": "https://github.com/alsocoders/apna-modal/issues"
+  },
+  "homepage": "https://github.com/alsocoders/apna-modal#readme",
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "dependencies": {
+    "@radix-ui/react-dialog": "^1.1.14",
+    "clsx": "^2.1.1",
+    "vaul": "^1.1.2"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.8",
+    "@types/react-dom": "^19.1.6",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "tsup": "^8.5.0",
+    "typescript": "^5.9.2"
+  }
+}
