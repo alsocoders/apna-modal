@@ -1,6 +1,6 @@
 {
   "name": "@alsocoder/apna-modal",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "A flexible React modal and drawer component with stacked z-index, confirmation presets, and drag-to-dismiss drawers.",
   "license": "MIT",
   "author": "Also Coder (https://alsocoder.com)",
@@ -17,7 +17,8 @@
     "./styles.css": "./dist/styles.css"
   },
   "files": [
-    "dist"
+    "dist",
+    "CHANGELOG.md"
   ],
   "sideEffects": [
     "*.css"

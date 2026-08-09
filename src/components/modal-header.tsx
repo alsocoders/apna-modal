@@ -1,9 +1,10 @@
 import * as React from "react"
 
 import type { ApnaModalHeaderProps } from "../types"
+import { useApnaModalDismiss } from "../context/apna-modal-dismiss-context"
 import { defaultClassNames, mergeClassNames } from "../styles/default-class-names"
 import { cn } from "../utils/cn"
-import { DialogTitle, DialogDescription, DialogClose } from "../ui/dialog"
+import { DialogTitle, DialogDescription } from "../ui/dialog"
 
 function IconClose() {
   return (
@@ -34,6 +35,12 @@ export function ApnaModalHeader({
   children,
 }: ApnaModalHeaderProps) {
   const merged = mergeClassNames(defaultClassNames, classNames)
+  const dismiss = useApnaModalDismiss()
+
+  const handleClose = () => {
+    dismiss()
+    onClose?.()
+  }
 
   return (
     <div
@@ -50,14 +57,14 @@ export function ApnaModalHeader({
       ) : null}
       {children}
       {showClose ? (
-        <DialogClose
+        <button
           type="button"
           className={merged.headerClose}
           aria-label="Close"
-          onClick={onClose}
+          onClick={handleClose}
         >
           <IconClose />
-        </DialogClose>
+        </button>
       ) : null}
     </div>
   )

@@ -5,15 +5,25 @@ export function useControllableOpen(
   defaultOpen: boolean | undefined,
   onOpenChange: ((open: boolean) => void) | undefined
 ) {
+  const isControlled = open !== undefined
   const [uncontrolledOpen, setUncontrolledOpen] = React.useState(
     defaultOpen ?? false
   )
-  const isControlled = open !== undefined
-  const currentOpen = isControlled ? open : uncontrolledOpen
+  const [controlledOpen, setControlledOpen] = React.useState(open ?? false)
+
+  React.useEffect(() => {
+    if (isControlled) {
+      setControlledOpen(open ?? false)
+    }
+  }, [isControlled, open])
+
+  const currentOpen = isControlled ? controlledOpen : uncontrolledOpen
 
   const setOpen = React.useCallback(
     (nextOpen: boolean) => {
-      if (!isControlled) {
+      if (isControlled) {
+        setControlledOpen(nextOpen)
+      } else {
         setUncontrolledOpen(nextOpen)
       }
       onOpenChange?.(nextOpen)

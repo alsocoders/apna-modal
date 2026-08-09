@@ -13,6 +13,9 @@ import {
   NESTED_Z_SELECT_VAR,
 } from "../types"
 import { ApnaModalImperativeHost } from "../components/apna-modal-imperative-host"
+import { releaseBodyScrollLock } from "../utils/body-scroll-lock"
+
+const IMPERATIVE_CLOSE_MS = 200
 
 type ApnaModalContextValue = {
   baseZIndex: number
@@ -74,6 +77,7 @@ export function ApnaModalProvider({
   const [imperativeModals, setImperativeModals] = React.useState<
     ImperativeModalEntry[]
   >([])
+  const closeTimersRef = React.useRef<Map<string, number>>(new Map())
 
   const register = React.useCallback(
     (id: string): ModalStackEntry | null => {
@@ -126,6 +130,11 @@ export function ApnaModalProvider({
     return () => {
       document.body.style.removeProperty(NESTED_Z_POPOVER_VAR)
       document.body.style.removeProperty(NESTED_Z_SELECT_VAR)
+      for (const timer of closeTimersRef.current.values()) {
+        window.clearTimeout(timer)
+      }
+      closeTimersRef.current.clear()
+      releaseBodyScrollLock()
     }
   }, [])
 
@@ -154,12 +163,38 @@ export function ApnaModalProvider({
   )
 
   const closeImperative = React.useCallback((id: string) => {
-    setImperativeModals((prev) => prev.filter((entry) => entry.id !== id))
+    const timer = closeTimersRef.current.get(id)
+    if (timer) {
+      window.clearTimeout(timer)
+      closeTimersRef.current.delete(id)
+    }
+
+    setImperativeModals((prev) => {
+      const next = prev.filter((entry) => entry.id !== id)
+      if (next.length === 0) {
+        releaseBodyScrollLock()
+      }
+      return next
+    })
   }, [])
 
   const updateImperativeOpen = React.useCallback((id: string, open: boolean) => {
     if (!open) {
-      closeImperative(id)
+      setImperativeModals((prev) =>
+        prev.map((entry) => (entry.id === id ? { ...entry, open: false } : entry))
+      )
+
+      const existing = closeTimersRef.current.get(id)
+      if (existing) {
+        window.clearTimeout(existing)
+      }
+
+      const timer = window.setTimeout(() => {
+        closeTimersRef.current.delete(id)
+        closeImperative(id)
+      }, IMPERATIVE_CLOSE_MS)
+
+      closeTimersRef.current.set(id, timer)
       return
     }
 

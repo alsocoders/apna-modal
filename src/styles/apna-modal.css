@@ -28,6 +28,7 @@
 
 .apna-modal-overlay[data-state="closed"] {
   animation: apna-modal-overlay-out 0.15s ease-in forwards;
+  pointer-events: none;
 }
 
 @keyframes apna-modal-overlay-in {
@@ -69,6 +70,7 @@
 
 .apna-modal-content[data-state="closed"] {
   animation: apna-modal-content-out 0.15s ease-in forwards;
+  pointer-events: none;
 }
 
 /* Vaul handles drawer motion — disable our keyframe animations */

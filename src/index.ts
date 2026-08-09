@@ -5,7 +5,8 @@ export { useApnaModal } from "./hooks/use-apna-modal"
 export { ApnaModalHeader } from "./components/modal-header"
 export { ApnaModalBody } from "./components/modal-body"
 export { ApnaModalFooter } from "./components/modal-footer"
-export { ApnaModalDragHandle } from "./components/modal-drag-handle"
+export { ApnaModalClose } from "./components/modal-close"
+export { useApnaModalDismiss } from "./context/apna-modal-dismiss-context"
 export {
   defaultClassNames,
   mergeClassNames,

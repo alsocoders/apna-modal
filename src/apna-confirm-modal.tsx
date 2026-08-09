@@ -1,7 +1,6 @@
 import * as React from "react"
 
 import { ApnaModal } from "./apna-modal"
-import { ApnaModalBody } from "./components/modal-body"
 import { ApnaModalFooter } from "./components/modal-footer"
 import { ApnaModalHeader } from "./components/modal-header"
 import { defaultClassNames, mergeClassNames } from "./styles/default-class-names"
@@ -25,29 +24,42 @@ export function ApnaConfirmModal({
   classNames,
 }: ApnaConfirmModalProps) {
   const merged = mergeClassNames(defaultClassNames, classNames)
+  const closeReasonRef = React.useRef<"confirm" | "cancel" | null>(null)
+
+  const handleOpenChange = (nextOpen: boolean) => {
+    if (!nextOpen) {
+      if (closeReasonRef.current === "confirm") {
+        onConfirm?.()
+      } else {
+        onCancel?.()
+      }
+      closeReasonRef.current = null
+    }
+    onOpenChange?.(nextOpen)
+  }
 
   const handleCancel = () => {
-    onCancel?.()
-    onOpenChange?.(false)
+    closeReasonRef.current = "cancel"
+    handleOpenChange(false)
   }
 
   const handleConfirm = () => {
-    onConfirm?.()
-    onOpenChange?.(false)
+    closeReasonRef.current = "confirm"
+    handleOpenChange(false)
   }
 
   return (
     <ApnaModal
       open={open}
       defaultOpen={defaultOpen}
-      onOpenChange={onOpenChange}
+      onOpenChange={handleOpenChange}
       variant="modal"
       size="sm"
       className={cn(merged.confirm, className)}
       overlayClassName={overlayClassName}
       classNames={classNames}
     >
-      <ApnaModalHeader showClose onClose={handleCancel}>
+      <ApnaModalHeader showClose>
         {title ? (
           <DialogTitle className={merged.confirmTitle}>{title}</DialogTitle>
         ) : null}

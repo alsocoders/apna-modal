@@ -20,9 +20,6 @@ export function ApnaModalImperativeHost() {
               key={entry.id}
               open={entry.open}
               onOpenChange={(nextOpen) => {
-                if (!nextOpen) {
-                  options.onCancel?.()
-                }
                 updateImperativeOpen(entry.id, nextOpen)
               }}
               title={options.title}
@@ -64,7 +61,6 @@ export function ApnaModalImperativeHost() {
                 <ApnaModalHeader
                   title={options.title}
                   description={options.description}
-                  onClose={() => updateImperativeOpen(entry.id, false)}
                 />
               )}
               {options.content ? (
