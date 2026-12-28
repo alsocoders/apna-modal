@@ -366,3 +366,8 @@
     animation: none;
   }
 }
+
+/* Safeguard against stuck Radix / Vaul body pointer locks */
+body:not(:has([role="dialog"], [aria-modal="true"], [data-slot="dialog-content"], [data-slot="apna-modal-content"], [data-vaul-drawer])) {
+  pointer-events: auto !important;
+}

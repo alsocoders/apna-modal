@@ -1,11 +1,16 @@
-const NESTED_OVERLAY_SELECTORS = [
+﻿const NESTED_OVERLAY_SELECTORS = [
   "[data-slot='popover-content']",
+  "[data-slot='popover-trigger']",
+  "[data-slot='popover']",
   "[data-slot='apna-date-picker-popover-content']",
   "[data-slot='apna-date-picker-select-content']",
   "[data-radix-select-content]",
   "[data-radix-popper-content-wrapper]",
   ".apna-select-popover",
   ".apna-select-option",
+  ".apna-select-trigger",
+  ".apna-select-field",
+  "[data-slot='apna-select']",
   ".apna-date-picker-popover",
   ".apna-date-picker-nav-select-content",
   ".apna-date-picker-nav-select-item",
